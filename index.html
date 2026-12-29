@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>OCTAVIA — West Coast Politicians, Graded by the Needs They Meet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef0ea; --surface:#fbfbf8; --surface2:#e4e7de; --ink:#16213a; --ink2:#46536e;
+    --line:#c9cec0; --bronze:#a5711f; --bronze2:#c99a3f;
+    --t1:#b3402e; --t2:#c77414; --t3:#1f7a68; --t4:#33549e; --t5:#6b4a9e;
+    --good:#1f7a68; --bad:#b3402e; --shadow:0 18px 44px rgba(22,33,58,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1322; --surface:#141d31; --surface2:#1a2742; --ink:#ece7d9; --ink2:#a9b2c6;
+      --line:#2c3a58; --bronze:#d3a34a; --bronze2:#e4bc66; --shadow:0 18px 44px rgba(0,0,0,.45); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;
+    line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,select,input{font:inherit}
+  button,select{min-height:40px}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;font-weight:600}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);z-index:20}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .wordmark{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.55rem;letter-spacing:.42em}
+  .wordmark span{color:var(--bronze)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;font-size:.86rem;font-weight:600;padding:10px 12px;border-radius:8px;color:var(--ink2)}
+  .nav-links a:hover{color:var(--ink);background:var(--surface2)}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:52px 0 40px;align-items:center}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+  h1{font-size:clamp(2.6rem,6vw,4.3rem);margin:14px 0 18px}
+  h1 em{color:var(--bronze)}
+  .lede{font-size:1.12rem;color:var(--ink2);max-width:35em;margin:0 0 24px}
+  .lede strong{color:var(--ink)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600}
+  .chip b{color:var(--bronze)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:13px 22px;font-weight:700;
+    text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-size:.95rem;background:transparent;color:var(--ink)}
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-ghost:hover{background:var(--surface2)}
+  .pyramid-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px 18px;box-shadow:var(--shadow)}
+  .pyramid-card h3{font-size:1.3rem;text-align:center;margin-bottom:4px}
+  .pyramid-card p{text-align:center;color:var(--ink2);font-size:.86rem;margin:0 0 16px}
+  .pyr{width:100%;height:auto;display:block}
+  .pyr g{cursor:pointer}
+  .pyr g:hover polygon,.pyr g:focus polygon{filter:brightness(1.14)}
+  .pyr text{font-family:"Libre Franklin",sans-serif;font-weight:700;fill:#fff;pointer-events:none}
+  .pyr .sub{font-weight:500;opacity:.88}
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;background:var(--surface);margin-bottom:60px}
+  .principle{padding:22px;border-right:1px solid var(--line)}
+  .principle:last-child{border-right:0}
+  .principle .n{font-family:"IBM Plex Mono",monospace;color:var(--bronze);font-size:.8rem;font-weight:600}
+  .principle h3{font-size:1.35rem;margin:6px 0}
+  .principle p{margin:0;color:var(--ink2);font-size:.9rem}
+  section{padding:8px 0 60px;scroll-margin-top:84px}
+  @media (max-width:900px){ section{scroll-margin-top:150px} }
+  .sec-head{max-width:46em;margin-bottom:28px}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3rem);margin:10px 0 12px}
+  .sec-head p{color:var(--ink2);margin:0;font-size:1.02rem}
+  /* rankings */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .toolbar input[type=search],.toolbar select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:.95rem;min-height:42px}
+  .toolbar input[type=search]{flex:1 1 190px;min-width:0}
+  .fchip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+    padding:8px 14px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:38px}
+  .fchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .small-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;
+    padding:9px 14px;font-weight:700;font-size:.86rem;cursor:pointer;min-height:40px}
+  .small-btn:hover{border-color:var(--bronze);color:var(--bronze)}
+  .rank-count{color:var(--ink2);font-size:.92rem;margin:0 0 16px}
+  .rank-count b{color:var(--ink)}
+  .rank-list{display:grid;gap:12px}
+  .rank-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .rank-card.top{border-color:var(--bronze);box-shadow:var(--shadow)}
+  .rank-main{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center}
+  .rank-num{font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:700;color:var(--bronze);text-align:center;line-height:1}
+  .rank-card h3{font-size:1.55rem}
+  .meta{color:var(--ink2);font-size:.88rem}
+  .summary{color:var(--ink2);font-size:.93rem;margin:6px 0 0;max-width:62em}
+  .score-box{text-align:center;min-width:86px}
+  .score-box .num{font-family:"Cormorant Garamond",serif;font-size:3rem;font-weight:700;line-height:1}
+  .score-box .let{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:700;color:var(--bronze)}
+  .score-box .sub{font-size:.76rem;color:var(--ink2);font-family:"IBM Plex Mono",monospace}
+  .mini-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px}
+  .mini-bar{text-align:center;font-size:.72rem;color:var(--ink2);font-family:"IBM Plex Mono",monospace}
+  .mini-track{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:4px}
+  .mini-fill{height:100%;border-radius:99px}
+  details.dossier{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  details.dossier summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--bronze);padding:6px 0}
+  .tier-rows{display:grid;gap:10px;margin-top:10px}
+  .tier-row{display:grid;grid-template-columns:150px minmax(0,1fr) 128px;gap:14px;border:1px solid var(--line);
+    border-radius:12px;padding:13px 15px;background:var(--bg)}
+  .tier-row h4{margin:0;font-size:.98rem;display:flex;gap:8px;align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .tier-row .ev{color:var(--ink2);font-size:.9rem;margin:0}
+  .tier-row .ev b{color:var(--ink)}
+  .tier-score{font-family:"IBM Plex Mono",monospace;font-size:.84rem;text-align:right;line-height:1.7}
+  .tier-score .tot{font-size:1.05rem;font-weight:600}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .empty{border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--ink2);background:var(--surface)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .stat .v{font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:700;line-height:1}
+  .stat .k{color:var(--ink2);font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:6px}
+  /* framework / scoring */
+  .tier{display:grid;grid-template-columns:64px 1fr 1fr;gap:22px;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:24px;margin-bottom:14px}
+  .tier.flash{border-color:var(--bronze);box-shadow:0 0 0 3px color-mix(in srgb,var(--bronze) 35%,transparent)}
+  .tier-num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700}
+  .tier h3{font-size:1.65rem}
+  .tier .maslow{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .tier p{margin:8px 0 0;color:var(--ink2);font-size:.95rem}
+  .tier .col h4{margin:2px 0 8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
+  .tier ul{margin:0;padding-left:18px;color:var(--ink2);font-size:.92rem}
+  .fail{color:var(--bad)!important}
+  .score-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;min-width:0}
+  .card h3{font-size:1.6rem;margin-bottom:10px}
+  .card p{color:var(--ink2);margin:0 0 12px;font-size:.96rem}
+  .formula{font-family:"IBM Plex Mono",monospace;background:var(--surface2);border-radius:10px;padding:14px 16px;
+    font-size:.88rem;line-height:1.75;overflow-wrap:anywhere}
+  .bands{width:100%;border-collapse:collapse;font-size:.94rem}
+  .bands td,.bands th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .bands th{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  .grade-letter{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;width:44px}
+  .gate-note{border:1px dashed var(--bronze);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.94rem}
+  .gate-note b{color:var(--bronze)}
+  /* state data cards */
+  .state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .state-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .state-card .abbr{font-family:"Cormorant Garamond",serif;font-size:2.4rem;font-weight:700;line-height:1;color:var(--bronze)}
+  .state-card h3{font-size:1.4rem;margin:4px 0 12px}
+  .ind{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+  .ind:last-child{border-bottom:0}
+  .ind span{color:var(--ink2)}
+  .ind b{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+  .sources{columns:2;column-gap:36px;color:var(--ink2);font-size:.92rem}
+  .sources li{margin-bottom:9px;break-inside:avoid}
+  .sources a{color:var(--bronze);overflow-wrap:anywhere}
+  /* grader */
+  .grader{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:start}
+  .field-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:16px}
+  label.f{display:block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+  label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;
+    border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;text-transform:none;letter-spacing:0;font-weight:500}
+  .tier-input{border-top:1px solid var(--line);padding:14px 0 4px}
+  .tier-input-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .tier-input-head h4{margin:0;font-size:1.02rem;display:flex;align-items:center;gap:9px}
+  .tier-total{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .tier-total small{color:var(--ink2);font-weight:400}
+  .slider-row{display:grid;grid-template-columns:150px 1fr 34px;gap:12px;align-items:center;padding:6px 0}
+  .slider-row label{font-size:.88rem;color:var(--ink2);font-weight:600}
+  .slider-row output{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
+  input[type=range]{width:100%;height:36px;accent-color:var(--bronze);cursor:pointer;margin:0}
+  .result{position:sticky;top:76px;text-align:center}
+  .big-score{font-family:"Cormorant Garamond",serif;font-size:5.4rem;font-weight:700;line-height:1}
+  .big-grade{font-family:"Cormorant Garamond",serif;font-size:2.1rem;font-weight:700;color:var(--bronze)}
+  .result-name{font-weight:700;margin-top:6px}
+  .result-meta{color:var(--ink2);font-size:.88rem}
+  .bars{text-align:left;margin:18px 0 6px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;padding:4px 0;font-size:.84rem}
+  .bar-track{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;transition:width .25s}
+  .bar-row .mono{text-align:right}
+  .diagnosis{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    font-size:.93rem;margin:14px 0}
+  .diagnosis b{color:var(--bronze)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn-row .btn{flex:1;justify-content:center;padding:12px 10px}
+  .status-msg{min-height:1.4em;font-size:.9rem;color:var(--bronze);font-weight:600;margin-top:10px;text-align:center}
+  .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .method-grid ul{margin:0;padding-left:19px;color:var(--ink2)}
+  .method-grid li{margin-bottom:9px}
+  .method-grid li b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--ink2);font-size:.9rem}
+  .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
+  .foot-mark{font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.42em;font-size:1.2rem;color:var(--ink)}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:34px;gap:30px}
+    .principles{grid-template-columns:1fr 1fr}
+    .principle{border-bottom:1px solid var(--line)}
+    .tier{grid-template-columns:52px 1fr}
+    .tier .col{grid-column:2}
+    .score-grid,.grader,.method-grid{grid-template-columns:1fr}
+    .result{position:static}
+    .field-row{grid-template-columns:1fr}
+    .slider-row{grid-template-columns:118px 1fr 30px}
+    .stats{grid-template-columns:1fr 1fr}
+    .tier-row{grid-template-columns:1fr}
+    .tier-score{text-align:left}
+    .sources{columns:1}
+  }
+  @media (max-width:560px){
+    .principles{grid-template-columns:1fr}
+    .principle{border-right:0}
+    .rank-main{grid-template-columns:38px minmax(0,1fr) auto;gap:10px}
+    .rank-num{font-size:1.7rem}
+    .score-box{min-width:64px}
+    .score-box .num{font-size:2.3rem}
+    .bar-row{grid-template-columns:96px 1fr 46px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="wordmark">OCTAVIA<span>.</span></div>
+  <div class="nav-links">
+    <a href="#rankings">Rankings</a><a href="#framework">Framework</a><a href="#scoring">Scoring</a>
+    <a href="#data">State data</a><a href="#grader">Challenge a grade</a><a href="#method">Method &amp; sources</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="kicker">A constituent-needs model of political performance</div>
+      <h1>107 West Coast politicians. <em>Graded.</em></h1>
+      <p class="lede">OCTAVIA pulls the data for each official — <strong>how they voted, what they signed
+      and vetoed, and what their constituents actually got</strong> — then grades them against
+      <strong>Maslow&rsquo;s hierarchy of needs</strong>: survival first, becoming last, nothing skipped.
+      This edition covers the governor, both U.S. senators, and every sitting U.S. House
+      representative of the seven popularly West Coast states — Washington, Oregon, California,
+      Idaho, Nevada, Utah, and Arizona (House roster: Clerk of the House, December 3, 2026;
+      California&rsquo;s 34th district is vacant and listed ungraded). Records run through the
+      2021–2025 window; outcomes are the latest complete state data (2024).</p>
+      <div class="chips">
+        <span class="chip"><b>107</b> officials graded</span>
+        <span class="chip"><b>86</b> House · <b>14</b> senators · <b>7</b> governors</span>
+        <span class="chip"><b>7</b> states</span>
+        <span class="chip"><b>5</b> needs, scored /20 each</span>
+        <span class="chip">Record <b>2021–25</b> · Outcomes <b>2024</b></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#rankings">See the rankings &darr;</a>
+        <a class="btn btn-ghost" href="#method">How the grades were built</a>
+      </div>
+    </div>
+
+    <div class="pyramid-card">
+      <h3>The hierarchy, translated</h3>
+      <p>Tap a tier to read what it demands of government.</p>
+      <svg class="pyr" viewBox="0 0 420 340" role="img" aria-label="Maslow pyramid with five tiers from physiological needs at the base to self-actualization at the top">
+        <g tabindex="0" data-tier="5"><polygon points="210,6 246,66 174,66" fill="#6b4a9e"/><text x="210" y="52" text-anchor="middle" font-size="13">V</text></g>
+        <g tabindex="0" data-tier="4"><polygon points="168,72 252,72 286,132 134,132" fill="#33549e"/><text x="210" y="100" text-anchor="middle" font-size="14">IV · Esteem</text><text class="sub" x="210" y="119" text-anchor="middle" font-size="11">dignity &amp; opportunity</text></g>
+        <g tabindex="0" data-tier="3"><polygon points="128,138 292,138 326,198 94,198" fill="#1f7a68"/><text x="210" y="166" text-anchor="middle" font-size="14">III · Belonging</text><text class="sub" x="210" y="185" text-anchor="middle" font-size="11">community &amp; inclusion</text></g>
+        <g tabindex="0" data-tier="2"><polygon points="88,204 332,204 366,264 54,264" fill="#c77414"/><text x="210" y="232" text-anchor="middle" font-size="14">II · Safety</text><text class="sub" x="210" y="251" text-anchor="middle" font-size="11">security &amp; stability</text></g>
+        <g tabindex="0" data-tier="1"><polygon points="48,270 372,270 406,330 14,330" fill="#b3402e"/><text x="210" y="298" text-anchor="middle" font-size="14">I · Physiological</text><text class="sub" x="210" y="317" text-anchor="middle" font-size="11">food · water · shelter · health</text></g>
+      </svg>
+      <p style="margin:12px 0 4px">Self-actualization (V) sits at the peak: the freedom to become.</p>
+    </div>
+  </div>
+
+  <div class="principles">
+    <div class="principle"><div class="n">01</div><h3>Votes over speeches</h3><p>Roll calls, budgets, signings, and vetoes are the record. Rhetoric earns nothing.</p></div>
+    <div class="principle"><div class="n">02</div><h3>Omissions count</h3><p>What an official failed to do — the bill blocked, the crisis ignored — is graded too.</p></div>
+    <div class="principle"><div class="n">03</div><h3>Outcomes, not intentions</h3><p>Half of every tier is whether constituents actually received it, measured in state data.</p></div>
+    <div class="principle"><div class="n">04</div><h3>Constituents, not donors</h3><p>The beneficiary in every tier is the person who lives there — not the lobby, not the party.</p></div>
+  </div>
+
+  <!-- RANKINGS -->
+  <section id="rankings">
+    <div class="sec-head">
+      <div class="kicker">The grades</div>
+      <h2>Ranked: best to worst for constituents</h2>
+      <p>Every governor, U.S. senator, and sitting U.S. representative in the seven states, scored
+      out of 100 — 107 officials, plus vacant CA-34 noted in the method. Open any dossier to see
+      the evidence behind each tier — the votes and actions (record, /10) and the state outcome data
+      (outcomes, /10). Nobody was pre-graded by party; the same rubric was applied to all 107, and the
+      outcome half lifts officials whose states deliver and drags down those whose states do not.
+      House members seated after the 2022 votes carry a thin-record provisional grade (see method).</p>
+    </div>
+    <div class="stats" id="rank-stats"></div>
+    <div class="toolbar" id="state-chips" role="group" aria-label="Filter by state"></div>
+    <div class="toolbar">
+      <input type="search" id="rank-search" placeholder="Search name or office…" aria-label="Search rankings">
+      <button class="fchip" data-office="All" aria-pressed="true">All offices</button>
+      <button class="fchip" data-office="Governor" aria-pressed="false">Governors</button>
+      <button class="fchip" data-office="U.S. Senator" aria-pressed="false">U.S. Senators</button>
+      <button class="fchip" data-office="U.S. Representative" aria-pressed="false">House Representatives</button>
+      <select id="rank-sort" aria-label="Sort rankings">
+        <option value="score">Sort: score</option><option value="name">Sort: name</option>
+        <option value="state">Sort: state</option></select>
+      <button class="small-btn" id="export-csv">Export grades (CSV)</button>
+    </div>
+    <p class="rank-count" id="rank-count"></p>
+    <div class="rank-list" id="rank-list"></div>
+    <div id="rank-more" style="text-align:center;margin-top:18px"></div>
+  </section>
+
+  <!-- FRAMEWORK -->
+  <section id="framework">
+    <div class="sec-head">
+      <div class="kicker">The framework</div>
+      <h2>Five needs. Five duties of government.</h2>
+      <p>Maslow&rsquo;s insight was ordering: higher needs cannot be pursued while lower ones go unmet.
+      OCTAVIA keeps that ordering. Each tier states the human need, the evidence pulled for it, and
+      what failure looks like.</p>
+    </div>
+
+    <article class="tier" id="tier-1">
+      <div class="tier-num" style="background:var(--t1)">I</div>
+      <div><div class="maslow">Maslow · Physiological</div><h3>Survival</h3>
+        <p>Can constituents eat, drink, sleep under a roof, and get basic medical care? The floor of
+        governance — everything else is decoration until it holds.</p></div>
+      <div class="col"><h4>Data pulled</h4>
+        <ul><li>Senate and House votes on Medicaid, SNAP, drug prices, housing (IRA 2022; One Big Beautiful Bill Act 2025)</li>
+        <li>Governor housing/health actions, signings and vetoes</li>
+        <li>Outcomes: homelessness per 10,000 (HUD 2024), uninsured rate (Census ACS 2024)</li></ul>
+        <p class="fail"><b>Failure:</b> voting to cut food and healthcare while homelessness rises.</p></div>
+    </article>
+
+    <article class="tier" id="tier-2">
+      <div class="tier-num" style="background:var(--t2)">II</div>
+      <div><div class="maslow">Maslow · Safety</div><h3>Security</h3>
+        <p>Are people safe in their homes, streets, workplaces, and futures — including against the
+        disasters the region knows are coming: fire, flood, heat, drought?</p></div>
+      <div class="col"><h4>Data pulled</h4>
+        <ul><li>Bipartisan Safer Communities Act votes (2022); infrastructure votes (2021)</li>
+        <li>Governor public-safety, disaster, and water actions</li>
+        <li>Outcomes: FBI violent-crime rate per 100,000 (2024)</li></ul>
+        <p class="fail"><b>Failure:</b> known risks left unprepared; safety traded for headlines.</p></div>
+    </article>
+
+    <article class="tier" id="tier-3">
+      <div class="tier-num" style="background:var(--t3)">III</div>
+      <div><div class="maslow">Maslow · Love &amp; Belonging</div><h3>Belonging</h3>
+        <p>Do constituents belong to the community they live in — included, represented, and able to
+        vote, marry, gather, and be heard without fear?</p></div>
+      <div class="col"><h4>Data pulled</h4>
+        <ul><li>Respect for Marriage Act and voting-rights votes, both chambers (2022)</li>
+        <li>Governor election, civil-rights, and inclusion actions/vetoes</li>
+        <li>Outcomes: 2024 voter turnout, share of eligible voters</li></ul>
+        <p class="fail"><b>Failure:</b> governing for one faction; belonging rationed by identity or loyalty.</p></div>
+    </article>
+
+    <article class="tier" id="tier-4">
+      <div class="tier-num" style="background:var(--t4)">IV</div>
+      <div><div class="maslow">Maslow · Esteem</div><h3>Dignity &amp; Opportunity</h3>
+        <p>Can a constituent earn a living with dignity, be recognized for work, and rise? Wages,
+        education quality, and fair dealing live here.</p></div>
+      <div class="col"><h4>Data pulled</h4>
+        <ul><li>Infrastructure/CHIPS jobs votes; tax and wage record; education budgets</li>
+        <li>Governor wage, education-funding, and tax actions</li>
+        <li>Outcomes: poverty rate, median household income, unemployment (ACS 2020–24)</li></ul>
+        <p class="fail"><b>Failure:</b> opportunity hoarded; constituents treated as revenue, not people.</p></div>
+    </article>
+
+    <article class="tier" id="tier-5">
+      <div class="tier-num" style="background:var(--t5)">V</div>
+      <div><div class="maslow">Maslow · Self-Actualization</div><h3>Becoming</h3>
+        <p>Are people free to become who they could be — to learn, create, build, and pursue a life of
+        their own design? The peak of the pyramid, and the point of the rest.</p></div>
+      <div class="col"><h4>Data pulled</h4>
+        <ul><li>CHIPS and Science Act research votes (2022); innovation/education record</li>
+        <li>Governor higher-education, research, and freedom actions</li>
+        <li>Outcomes: bachelor&rsquo;s-degree attainment, household broadband (ACS 2020–24)</li></ul>
+        <p class="fail"><b>Failure:</b> a government that manages people instead of freeing them.</p></div>
+    </article>
+  </section>
+
+  <!-- SCORING -->
+  <section id="scoring">
+    <div class="sec-head">
+      <div class="kicker">The scoring</div>
+      <h2>Willingness is half the grade. Delivery is the other half.</h2>
+      <p>Each tier is scored out of 20: up to 10 for the <b>record</b> — how they voted and what they
+      funded, signed, or vetoed — and up to 10 for <b>outcomes</b>, computed from the state indicators
+      below by fixed formulas, the same for every official from that state. Governors and senators from
+      the same state share an outcomes half; their records separate them.</p>
+    </div>
+    <div class="score-grid">
+      <div class="card">
+        <h3>The formula</h3>
+        <div class="formula">Tier = Record (0–10) + Outcomes (0–10)<br>
+        OCTAVIA = sum of five tiers, out of 100<br>
+        Foundation gate applies (below)</div>
+        <div class="gate-note"><b>The foundation gate.</b> If Survival and Security average below 8/20,
+        the total is capped at <b>59</b>; if either foundation tier falls below 5/20, the cap is <b>49</b>.
+        No amount of ribbon-cutting compensates for constituents who cannot eat or sleep safely.
+        In this edition no official triggered the gate — strong state outcomes held the foundation up
+        even where the record pulled against it.</div>
+        <p style="margin-top:14px"><b>Record anchors:</b> 9–10 championed and delivered · 7–8 consistently
+        voted/acted for the need · 5–6 mixed record · 3–4 mostly against, with exceptions · 0–2 actively
+        opposed or pushed to deepen the harm. Omissions — a blocked bill, a veto, silence where the
+        office had power — pull the record score down.</p>
+      </div>
+      <div class="card">
+        <h3>Grade bands</h3>
+        <table class="bands">
+          <tr><th>Grade</th><th>Score</th><th>Meaning</th></tr>
+          <tr><td class="grade-letter">A</td><td class="mono">90–100</td><td>Needs met across the hierarchy; a steward.</td></tr>
+          <tr><td class="grade-letter">B</td><td class="mono">80–89</td><td>Strong record, real delivery, gaps remain.</td></tr>
+          <tr><td class="grade-letter">C</td><td class="mono">70–79</td><td>Mixed. Some tiers served, others neglected.</td></tr>
+          <tr><td class="grade-letter">D</td><td class="mono">60–69</td><td>Mostly rhetoric or mostly failure.</td></tr>
+          <tr><td class="grade-letter">F</td><td class="mono">0–59</td><td>Constituents&rsquo; basic needs unmet or opposed.</td></tr>
+        </table>
+        <p style="margin-top:14px">Record against outcomes also sorts each official into a type:
+        <b>Builder</b> (high/high), <b>Speechmaker</b> (high record, low outcomes),
+        <b>Passenger</b> (low record, high outcomes — constituents doing well despite them), or
+        <b>Blocker</b> (low/low). It is shown on every card.</p>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3>House record formula (same votes, House roll calls)</h3>
+        <div class="formula">
+        Full-record members (seated by 2021): tier record scored from the seven House roll calls in the method —<br>
+        e.g. IRA yes + OBBBA no = 8/10 on Survival; marriage yes + voting-rights no = 5/10 on Belonging.<br>
+        Thin-record members (seated 2023–2025): only the 2025 OBBBA vote is in the dataset, so Survival and<br>
+        Dignity are scored from it and tiers with no vote are scored a neutral 5 — no credit, no blame —<br>
+        and the grade is flagged provisional. The three members seated after July 2025 are scored<br>
+        provisionally on their prior office. Leadership roles earn no extra points; only votes count.</div>
+        <p style="margin-top:12px">That is why so many House grades cluster: most of these roll calls were
+        party-line, so members with identical votes in the same state receive identical grades. The
+        exceptions are real and credited — seven western Republicans voted for marriage equality on final passage, and
+        Young Kim was the only sitting western Republican to vote for CHIPS.</p>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3>Outcome formulas (applied identically to all seven states)</h3>
+        <div class="formula">
+        I Survival = average of homelessness score (11 − rate/6) and uninsured score (16 − rate×1.1)<br>
+        II Security = 13 − violent-crime rate/55<br>
+        III Belonging = (2024 turnout − 45) / 3.5<br>
+        IV Dignity = average of poverty, median-income, and unemployment scores<br>
+        V Becoming = average of bachelor&rsquo;s-attainment and broadband scores<br>
+        Each component is clamped to 1–10. Inputs are in the state data section below.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATE DATA -->
+  <section id="data">
+    <div class="sec-head">
+      <div class="kicker">The outcome data</div>
+      <h2>What constituents actually got, by state</h2>
+      <p>The indicators behind the outcomes half of every grade. Utah and Washington deliver the
+      strongest constituent outcomes in the region; Nevada the weakest — which is why Nevada&rsquo;s
+      officials start every tier uphill, and Utah&rsquo;s start with a cushion their records then
+      keep or squander.</p>
+    </div>
+    <div class="state-grid" id="state-grid"></div>
+  </section>
+
+  <!-- GRADER -->
+  <section id="grader">
+    <div class="sec-head">
+      <div class="kicker">Challenge a grade</div>
+      <h2>Re-grade any official yourself</h2>
+      <p>Disagree with a score? Load any official&rsquo;s OCTAVIA grade into the grader — or press
+      &ldquo;Re-grade&rdquo; on their card — move the record and outcome sliders to where you think the
+      evidence lands, and OCTAVIA recomputes the grade, foundation gate included. You can also grade
+      an official outside this edition: a mayor, a county supervisor, anyone.</p>
+    </div>
+    <div class="grader">
+      <div class="card">
+        <div class="field-row">
+          <label class="f">Official&rsquo;s name<input id="f-name" type="text" placeholder="e.g. Jane Doe" autocomplete="off"></label>
+          <label class="f">Level
+            <select id="f-level"><option>Local</option><option>County</option><option>State</option><option>Federal</option></select></label>
+          <label class="f">State
+            <select id="f-state">
+              <option>Washington</option><option>Oregon</option><option>California</option>
+              <option>Idaho</option><option>Nevada</option><option>Utah</option><option>Arizona</option>
+            </select></label>
+        </div>
+        <div id="tier-inputs"></div>
+      </div>
+      <div class="card result" aria-live="polite">
+        <div class="big-score" id="r-score">–</div>
+        <div class="big-grade" id="r-grade">–</div>
+        <div class="result-name" id="r-name">Unnamed official</div>
+        <div class="result-meta" id="r-meta"></div>
+        <div class="bars" id="r-bars"></div>
+        <div class="diagnosis" id="r-diagnosis"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="copy-btn">Copy report</button>
+          <button class="btn btn-ghost" id="download-btn">Download report</button>
+          <button class="btn btn-ghost" id="reset-btn">Reset sliders</button>
+        </div>
+        <div class="status-msg" id="status-msg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method">
+    <div class="sec-head">
+      <div class="kicker">Method &amp; sources</div>
+      <h2>How each grade was built</h2>
+      <p>For every official we pulled the same classes of data, then applied the rubric above.
+      Senators and representatives are scored on named roll-call votes; governors on budgets,
+      signings, vetoes, and executive actions. The House roster is the Clerk&rsquo;s official list of
+      December 3, 2026: 86 sitting representatives across the seven states. California&rsquo;s 34th
+      district has been vacant since Jimmy Gomez resigned on December 3, 2026, so it is listed here
+      ungraded — there is no official to grade. Officials who took their current office recently
+      (Ferguson, Schiff, Gallego, Curtis, and House members seated from 2023 on) are scored on the
+      record available in the window, and their outcome data largely predates them — read those
+      grades as provisional.</p>
+    </div>
+    <div class="method-grid">
+      <div class="card"><h3>Senator &amp; House record votes</h3>
+        <ul>
+          <li><b>I Survival:</b> Inflation Reduction Act (2022) and One Big Beautiful Bill Act (2025) — Medicaid, SNAP, drug prices.</li>
+          <li><b>II Security:</b> Bipartisan Safer Communities Act (2022); Infrastructure Investment and Jobs Act (2021).</li>
+          <li><b>III Belonging:</b> Respect for Marriage Act (2022); Freedom to Vote / John R. Lewis Act (2022).</li>
+          <li><b>IV Dignity:</b> infrastructure and CHIPS jobs investment; tax and wage votes.</li>
+          <li><b>V Becoming:</b> CHIPS and Science Act research funding (2022).</li>
+          <li><b>House roll calls:</b> infrastructure Nov 5, 2021 (228–206); Freedom to Vote: John R. Lewis Act Jan 13, 2022 (220–203); Safer Communities June 24, 2022 (234–193); Respect for Marriage final passage Dec 8, 2022 (258–169); CHIPS July 28, 2022 (243–187, Sara Jacobs present); IRA Aug 12, 2022 (220–207); OBBBA July 3, 2025 (218–214).</li>
+          <li><b>Thin records:</b> representatives seated in 2023–2025 cast only the OBBBA vote in this dataset. Tiers without a vote score a neutral 5 and the grade is provisional — absence of evidence is neither credit nor blame, which is why a thin-record member can outrank a senior member who actively voted against a need.</li>
+          <li><b>Newest members:</b> Adelita Grijalva (seated Nov 2025), James Gallagher (June 2026), and Aisha Wahab (Sept 2026) cast no dataset vote; they are scored provisionally on their prior office, like the January 2025 officials.</li>
+        </ul></div>
+      <div class="card"><h3>What does not count</h3>
+        <ul>
+          <li><b>Party.</b> A vote is graded by the need it serves, not the letter beside the name — which is why a Republican governor (Cox) outranks most of the field, seven Republican representatives earn Belonging credit for marriage equality, and Young Kim earns Becoming credit for CHIPS.</li>
+          <li><b>Speeches, ads, intentions.</b> Willingness is measured in votes and signatures.</li>
+          <li><b>National noise.</b> Officials are graded on their constituents, not cable-news performance.</li>
+          <li><b>Things outside their power.</b> No credit, no blame, for what the office cannot do — but state outcomes still count, because constituents live with them either way.</li>
+        </ul></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Sources</h3>
+      <ul class="sources" id="sources-list"></ul>
+      <p style="margin-top:8px">Record window 2021–2025 (signature earlier actions noted in dossiers).
+      Outcome indicators are 2024 or ACS 2020–24 five-year estimates, the latest complete series for all
+      seven states. Record scores are OCTAVIA&rsquo;s scoring judgment applied to the cited evidence
+      using the anchors above; outcome scores are computed by the published formulas. Challenge any
+      grade with the re-grader — that is what it is for.</p>
+    </div>
+    <div class="gate-note"><b>The standard, in one line:</b> a politician&rsquo;s job is to produce good
+    for their constituents, in the order human beings need it — survival first, becoming last, and
+    nothing skipped. OCTAVIA writes that down, pulls the data, and grades it.</div>
+  </section>
+
+</main>
+
+<footer><div class="wrap foot-in">
+  <div class="foot-mark">OCTAVIA</div>
+  <div>Survival first. Becoming last. Nothing skipped.</div>
+  <div class="mono" style="font-size:.82rem">WA · OR · CA · ID · NV · UT · AZ — 107 officials graded · CA-34 vacant</div>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var TIERS=[
+    {n:"I",name:"Survival",hex:"#b3402e"},
+    {n:"II",name:"Security",hex:"#c77414"},
+    {n:"III",name:"Belonging",hex:"#1f7a68"},
+    {n:"IV",name:"Dignity & Opportunity",hex:"#33549e"},
+    {n:"V",name:"Becoming",hex:"#6b4a9e"}
+  ];
+  /* State outcome indicators. Homelessness: HUD point-in-time 2024, per 10,000.
+     Uninsured: Census ACS 2024. Violent crime: FBI 2024 per 100,000.
+     Turnout: 2024 share of eligible voters. Poverty/income/unemployment/bachelor's:
+     ACS 2020-24. Broadband: ACS 2020-24 households. Wage: 2025 state minimum. */
+  var STATES=[
+    {code:"WA",name:"Washington",homeless:40.4,unins:6.5,violent:326.1,turnout:70.2,poverty:9.9,income:98141,unemp:5.1,bach:39.6,bb:93.6,wage:16.66},
+    {code:"OR",name:"Oregon",homeless:53.9,unins:5.2,violent:331.0,turnout:71.9,poverty:11.9,income:83011,unemp:5.4,bach:36.8,bb:92.4,wage:15.05},
+    {code:"CA",name:"California",homeless:47.9,unins:5.9,violent:486.0,turnout:62.3,poverty:12.0,income:99122,unemp:6.6,bach:37.1,bb:93.5,wage:16.50},
+    {code:"ID",name:"Idaho",homeless:14.2,unins:9.2,violent:230.6,turnout:64.2,poverty:10.6,income:77800,unemp:3.7,bach:31.8,bb:91.9,wage:7.25},
+    {code:"NV",name:"Nevada",homeless:31.0,unins:11.4,violent:402.0,turnout:66.2,poverty:12.4,income:78260,unemp:7.0,bach:27.9,bb:92.0,wage:12.00},
+    {code:"UT",name:"Utah",homeless:11.4,unins:8.3,violent:229.6,turnout:64.7,poverty:8.5,income:95166,unemp:3.6,bach:37.7,bb:93.4,wage:7.25},
+    {code:"AZ",name:"Arizona",homeless:19.8,unins:10.3,violent:421.9,turnout:63.9,poverty:12.5,income:79964,unemp:5.1,bach:33.3,bb:91.5,wage:14.70}
+  ];
+  function clamp(v){return Math.max(1,Math.min(10,v));}
+  function r1(v){return Math.round(v*10)/10;}
+  function outcomesFor(s){
+    return [
+      r1((clamp(11-s.homeless/6)+clamp(16-s.unins*1.1))/2),
+      r1(clamp(13-s.violent/55)),
+      r1(clamp((s.turnout-45)/3.5)),
+      r1((clamp(18-s.poverty*0.9)+clamp((s.income-60000)/5000)+clamp(12-s.unemp*1.1))/3),
+      r1((clamp((s.bach-20)/2.2)+clamp(s.bb-85))/2)
+    ];
+  }
+  function stateByName(n){for(var i=0;i<STATES.length;i++)if(STATES[i].name===n)return STATES[i];return STATES[0];}
+  function outcomeNote(s,i){
+    if(i===0)return s.name+": "+s.homeless+" homeless per 10,000 (HUD 2024); "+s.unins+"% uninsured (ACS 2024).";
+    if(i===1)return s.name+": "+s.violent+" violent crimes per 100,000 (FBI 2024).";
+    if(i===2)return s.name+": "+s.turnout+"% of eligible voters cast ballots in 2024.";
+    if(i===3)return s.name+": "+s.poverty+"% poverty; $"+s.income.toLocaleString()+" median household income; "+s.unemp+"% unemployment (ACS 2020–24).";
+    return s.name+": "+s.bach+"% of adults hold a bachelor's degree; "+s.bb+"% of households have broadband (ACS 2020–24).";
+  }
+
+  /* Senator vote pattern: ira/safer/marriage/chips/infra = voted for; obbba = voted for
+     the 2025 One Big Beautiful Bill Act. House votes used for Schiff, Gallego, Curtis
+     before they entered the Senate in Jan 2025. */
+  var OFFICIALS=[
+    {name:"Patty Murray",office:"U.S. Senator",party:"D",state:"Washington",since:"Senator since 1993",
+     record:[9,8,8,9,8],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Appropriations leader who steered federal money to childcare, veterans, and Washington infrastructure — the strongest record in the field, on top of strong state outcomes.",
+     highlight:"As Appropriations chair she protected health, childcare, and education funding through repeated budget fights."},
+    {name:"Maria Cantwell",office:"U.S. Senator",party:"D",state:"Washington",since:"Senator since 2001",
+     record:[8,8,8,8,9],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Commerce Committee leader on CHIPS, broadband, and aviation safety; Washington's Tier V outcomes (education, broadband) are the region's best.",
+     highlight:"Led the Commerce Committee through CHIPS implementation and broadband build-out."},
+    {name:"Ron Wyden",office:"U.S. Senator",party:"D",state:"Oregon",since:"Senator since 1996",
+     record:[9,7,9,8,9],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Finance Committee architect of Medicare drug-price negotiation and a longtime privacy and civil-liberties vote; dragged down only by Oregon's homelessness outcome.",
+     highlight:"As Finance chair he wrote the IRA's Medicare drug-negotiation and insulin-cap provisions."},
+    {name:"Jeff Merkley",office:"U.S. Senator",party:"D",state:"Oregon",since:"Senator since 2009",
+     record:[9,8,9,8,8],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Consistently for housing, climate, and voting-rights measures; Oregon's worst-in-region homelessness rate caps what his record can earn.",
+     highlight:"Leading Senate voice on housing supply and filibuster reform to pass voting protections."},
+    {name:"Bob Ferguson",office:"Governor",party:"D",state:"Washington",since:"Governor since Jan 2025 — provisional",
+     record:[8,8,7,7,7],
+     summary:"First-year governor: signed rent stabilization, a gun permit-to-purchase law, $100M in police-hiring grants, and the largest Housing Trust Fund investment in state history. Outcomes largely predate him.",
+     notes:[
+       "Signed rent stabilization (HB 1217) and a record Housing Trust Fund capital budget; $1.2B for homelessness and affordable housing.",
+       "Delivered his signature $100M local law-enforcement hiring grant program (HB 2015) and signed permit-to-purchase firearms law.",
+       "Signed student-rights and hate-crime victim leave protections; tribal consultation executive order.",
+       "Signed a large revenue package to close a $16B shortfall while protecting K-12; $775M special-education boost.",
+       "Protected K-12 share of the budget and early-learning expansion in his first session."]},
+    {name:"Tina Kotek",office:"Governor",party:"D",state:"Oregon",since:"Governor since 2023",
+     record:[8,7,8,7,7],
+     summary:"Declared a homelessness emergency on day one and pushed housing production hard, but Oregon still posts the region's highest homelessness rate — willingness ahead of delivery.",
+     notes:[
+       "Homelessness state of emergency on her first day; $376M housing package (2024) and a 36,000-homes-a-year production goal.",
+       "Signed drug recriminalization with treatment diversion (HB 4002, 2024) plus $211M behavioral-health funding; bump-stock ban.",
+       "Protected voting access and civil rights against rollback bills; food-bank emergency funding during the 2025 SNAP shutdown.",
+       "Historic $11.36B State School Fund; semiconductor incentives to land fab investment.",
+       "Early-literacy initiative and education-accountability laws; statewide school cell-phone policy."]},
+    {name:"Spencer Cox",office:"Governor",party:"R",state:"Utah",since:"Governor since 2021",
+     record:[7,7,5,7,6],
+     summary:"The field's strongest Republican: Utah's outcomes (lowest homelessness and poverty, low crime) do heavy lifting, and his housing, water, and education budgets mostly point the same way. Belonging is the gap.",
+     notes:[
+       "Repeated housing-affordability and homeless-services investments; $200M+ committed to Great Salt Lake and water security.",
+       "Wildfire and water-infrastructure funding; public-safety budgets kept pace with growth.",
+       "Vetoed the transgender school-sports ban (overridden) and preaches 'disagree better,' but signed abortion restrictions and other exclusionary bills.",
+       "Five consecutive years of tax cuts alongside education-funding increases; housing remains severely unaffordable on his watch.",
+       "Signed first-in-nation social-media protections for minors; education and literacy investment, though the $7.25 wage floor never moved."]},
+    {name:"Mark Kelly",office:"U.S. Senator",party:"D",state:"Arizona",since:"Senator since 2020",
+     record:[8,9,8,8,9],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Gun-safety and CHIPS champion who helped land Arizona's semiconductor fabs; Arizona's weak outcomes (crime, uninsured, poverty) hold the grade to a C.",
+     highlight:"Co-founded a gun-safety organization after his wife was shot; central to Arizona's CHIPS fab wins."},
+    {name:"Alex Padilla",office:"U.S. Senator",party:"D",state:"California",since:"Senator since 2021",
+     record:[8,7,9,8,8],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Voting-rights and immigration record is among the strongest in the field; California's crime and turnout outcomes are the drag.",
+     highlight:"Former California secretary of state; leads on voting access and immigrant inclusion."},
+    {name:"Adam Schiff",office:"U.S. Senator",party:"D",state:"California",since:"Senator since Jan 2025 — provisional",
+     record:[8,8,9,7,8],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Scored on his House record plus his first Senate year, including voting against the 2025 Medicaid/SNAP cuts. Democracy-protection record is his strongest tier.",
+     highlight:"Led the first Trump impeachment and served on the January 6 committee — Tier III/II evidence."},
+    {name:"Ruben Gallego",office:"U.S. Senator",party:"D",state:"Arizona",since:"Senator since Jan 2025 — provisional",
+     record:[8,7,8,8,7],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Veterans and housing focus from his House years, carried into the Senate; Arizona's outcome data limits the ceiling.",
+     highlight:"Marine veteran; House record centered on veterans' care, housing, and tribal issues."},
+    {name:"Gavin Newsom",office:"Governor",party:"D",state:"California",since:"Governor since 2019",
+     record:[7,7,8,8,7],
+     summary:"Expanded Medi-Cal to all income-eligible adults and signed major housing-supply laws, then froze Medi-Cal enrollment for undocumented adults in 2025 and ordered encampment sweeps — a record that argues with itself, atop the region's worst crime outcome.",
+     notes:[
+       "Medi-Cal expansion to all income-eligible adults (2019–24), Homekey housing, SB 9 duplex legalization — then a 2025 enrollment freeze and encampment-clearing order.",
+       "Signed gun-safety laws including private enforcement against illegal gun sellers; wildfire and water investment at scale.",
+       "Signed trans-refuge and anti-outing protections; defended voting access.",
+       "$20 fast-food minimum wage, expanded earned-income and young-child tax credits; vetoed striker unemployment pay.",
+       "Universal transitional kindergarten and free school meals; vetoed the sweeping 2024 AI safety bill, signed a narrower one."]},
+    {name:"John Curtis",office:"U.S. Senator",party:"R",state:"Utah",since:"Senator since Jan 2025 — provisional",
+     record:[4,5,6,5,6],votes:{ira:0,obbba:1,safer:0,marriage:1,chips:null,infra:0},
+     summary:"The most moderate Republican senator in the field — voted for marriage equality in the House and founded the Conservative Climate Caucus — but voted for the 2025 Medicaid/SNAP cuts. Utah's outcomes carry him to a D+.",
+     highlight:"Broke with his party on marriage equality (House, 2022) and climate; voted with it on the 2025 cuts."},
+    {name:"Jacky Rosen",office:"U.S. Senator",party:"D",state:"Nevada",since:"Senator since 2019",
+     record:[8,8,8,7,7],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"A solid constituent record — veterans, small business, public safety — graded down by Nevada itself: the region's highest uninsured rate and weakest dignity outcomes.",
+     highlight:"Bipartisan record on veterans' health and Nevada small-business support."},
+    {name:"Catherine Cortez Masto",office:"U.S. Senator",party:"D",state:"Nevada",since:"Senator since 2017",
+     record:[8,7,8,8,7],votes:{ira:1,obbba:0,safer:1,marriage:1,chips:1,infra:1},
+     summary:"Housing and consumer-protection record aimed squarely at Nevada's cost pressures; the state's outcomes, not her votes, are what fail constituents.",
+     highlight:"Leads on housing affordability and against corporate landlord practices in Nevada."},
+    {name:"Katie Hobbs",office:"Governor",party:"D",state:"Arizona",since:"Governor since 2023",
+     record:[7,6,8,7,6],
+     summary:"Erased $642M in medical debt and signed repeal of the 1864 abortion ban, and her veto pen blocked election and SNAP restrictions — but she also vetoed a bipartisan starter-homes bill while Arizona housing stayed scarce.",
+     notes:[
+       "Medical-debt relief for ~485,000 Arizonans; vetoed SNAP work-requirement bills — but vetoed the bipartisan Starter Homes Act (2024).",
+       "Border task force and water-security actions (Ag-to-Urban groundwater deal); crime outcomes remain poor.",
+       "Signed repeal of the 1864 near-total abortion ban; vetoed dozens of election-restriction bills.",
+       "Bipartisan budgets with a Republican legislature; pushed back on universal ESA voucher costs draining K-12.",
+       "Defended public-school funding against voucher expansion; limited higher-education and research footprint."]},
+    {name:"Brad Little",office:"Governor",party:"R",state:"Idaho",since:"Governor since 2019",
+     record:[5,6,3,6,5],
+     summary:"Preserved voter-approved Medicaid expansion against repeal, then signed work requirements and near-total abortion bans. Idaho's safety and housing outcomes keep him out of the cellar; belonging does not.",
+     notes:[
+       "Signed Medicaid reform that kept voter-approved expansion (2025) while adding cost containment and, later, work requirements.",
+       "Law-enforcement and rural-health investment; Idaho's violent-crime rate is among the region's lowest.",
+       "Signed near-total abortion bans and restrictive civil-rights bills; belonging rationed by the state.",
+       "Largest income-tax cut in state history ($253M, 2025) and education investment, alongside a private-school tax credit; $7.25 wage floor untouched.",
+       "Idaho LAUNCH career scholarships and workforce programs; limited research and higher-education ambition."]},
+    {name:"Joe Lombardo",office:"Governor",party:"R",state:"Nevada",since:"Governor since 2023",
+     record:[5,7,5,6,6],
+     summary:"Delivered a historic $2B K-12 increase and teacher raises, then vetoed eviction protections, rent stabilization, and paid leave — 162 vetoes, a state record — in the state with the region's weakest constituent outcomes.",
+     notes:[
+       "Signed $183M attainable-housing act, but vetoed eviction protections (SB 335), rent stabilization, and price-fixing bans.",
+       "Former sheriff: fentanyl-trafficking law, double-digit law-enforcement raises, 'soft-on-crime' vetoes.",
+       "Signed codified abortion protections (SB 131) — a genuine cross-party act — alongside record veto volume.",
+       "$2B K-12 funding increase and permanent teacher raises; vetoed paid family and medical leave.",
+       "Education-accountability and career-technical investment; stadium and Tesla subsidies over research capacity."]},
+    {name:"Mike Lee",office:"U.S. Senator",party:"R",state:"Utah",since:"Senator since 2011",
+     record:[2,4,2,5,3],votes:{ira:0,obbba:1,safer:0,marriage:0,chips:0,infra:0},
+     summary:"Voted against every needs-expanding measure in the dataset and pressed for deeper Medicaid cuts in 2025. Only Utah's excellent outcomes — built largely by others — keep the grade this high.",
+     highlight:"Withheld support for the 2025 bill to demand further Medicaid eligibility cuts, then voted yes."},
+    {name:"Mike Crapo",office:"U.S. Senator",party:"R",state:"Idaho",since:"Senator since 1999",
+     record:[3,5,3,6,4],votes:{ira:0,obbba:1,safer:0,marriage:0,chips:0,infra:1},
+     summary:"Broke ranks for the infrastructure law — real money for Idaho roads and water — then voted for the 2025 Medicaid/SNAP cuts and against marriage equality, gun safety, and CHIPS.",
+     highlight:"One of 19 Republican senators for the 2021 infrastructure law; Finance Committee tax-cut architect."},
+    {name:"Jim Risch",office:"U.S. Senator",party:"R",state:"Idaho",since:"Senator since 2009",
+     record:[3,6,3,5,4],votes:{ira:0,obbba:1,safer:0,marriage:0,chips:0,infra:1},
+     summary:"Foreign-policy and infrastructure record earns security credit; on survival, belonging, and becoming he voted against constituents' needs at every measured opportunity.",
+     highlight:"Foreign Relations chair; joined Crapo in backing the infrastructure law for Idaho."}
+  ];
+
+
+  /* ---- U.S. House of Representatives ----
+     Roster: Clerk of the House official list, Dec 3, 2026 (119th Congress).
+     86 sitting members across the seven states; CA-34 vacant (Gomez resigned
+     Dec 3, 2026) and therefore ungraded. Record votes are the House roll
+     calls listed in the method. Members seated by 2021 cast all seven;
+     members seated 2023-2025 cast only the 2025 OBBBA vote (thin record,
+     neutral 5 where no vote, provisional); the three seated after July 2025
+     are scored provisionally on prior office. */
+  var HOUSE_RAW=[
+    ["David Schweikert","AZ",1,"R",2011],["Elijah Crane","AZ",2,"R",2023],
+    ["Yassamin Ansari","AZ",3,"D",2025],["Greg Stanton","AZ",4,"D",2019],
+    ["Andy Biggs","AZ",5,"R",2017],["Juan Ciscomani","AZ",6,"R",2023],
+    ["Adelita Grijalva","AZ",7,"D",2025],["Abraham Hamadeh","AZ",8,"R",2025],
+    ["Paul Gosar","AZ",9,"R",2011],
+    ["James Gallagher","CA",1,"R",2026],["Jared Huffman","CA",2,"D",2013],
+    ["Kevin Kiley","CA",3,"R",2023],["Mike Thompson","CA",4,"D",1999],
+    ["Tom McClintock","CA",5,"R",2009],["Ami Bera","CA",6,"D",2013],
+    ["Doris Matsui","CA",7,"D",2005],["John Garamendi","CA",8,"D",2009],
+    ["Josh Harder","CA",9,"D",2019],["Mark DeSaulnier","CA",10,"D",2015],
+    ["Nancy Pelosi","CA",11,"D",1987],["Lateefah Simon","CA",12,"D",2025],
+    ["Adam Gray","CA",13,"D",2025],["Aisha Wahab","CA",14,"D",2026],
+    ["Kevin Mullin","CA",15,"D",2023],["Sam Liccardo","CA",16,"D",2025],
+    ["Ro Khanna","CA",17,"D",2017],["Zoe Lofgren","CA",18,"D",1995],
+    ["Jimmy Panetta","CA",19,"D",2017],["Vince Fong","CA",20,"R",2024],
+    ["Jim Costa","CA",21,"D",2005],["David Valadao","CA",22,"R",2021],
+    ["Jay Obernolte","CA",23,"R",2021],["Salud Carbajal","CA",24,"D",2017],
+    ["Raul Ruiz","CA",25,"D",2013],["Julia Brownley","CA",26,"D",2013],
+    ["George Whitesides","CA",27,"D",2025],["Judy Chu","CA",28,"D",2009],
+    ["Luz Rivas","CA",29,"D",2025],["Laura Friedman","CA",30,"D",2025],
+    ["Gil Cisneros","CA",31,"D",2025],["Brad Sherman","CA",32,"D",1997],
+    ["Pete Aguilar","CA",33,"D",2015],["Norma Torres","CA",35,"D",2015],
+    ["Ted Lieu","CA",36,"D",2015],["Sydney Kamlager-Dove","CA",37,"D",2023],
+    ["Linda Sánchez","CA",38,"D",2003],["Mark Takano","CA",39,"D",2013],
+    ["Young Kim","CA",40,"R",2021],["Ken Calvert","CA",41,"R",1993],
+    ["Robert Garcia","CA",42,"D",2023],["Maxine Waters","CA",43,"D",1991],
+    ["Nanette Diaz Barragán","CA",44,"D",2017],["Derek Tran","CA",45,"D",2025],
+    ["Lou Correa","CA",46,"D",2017],["Dave Min","CA",47,"D",2025],
+    ["Darrell Issa","CA",48,"R",2021],["Mike Levin","CA",49,"D",2019],
+    ["Scott Peters","CA",50,"D",2013],["Sara Jacobs","CA",51,"D",2021],
+    ["Juan Vargas","CA",52,"D",2013],
+    ["Russ Fulcher","ID",1,"R",2019],["Mike Simpson","ID",2,"R",1999],
+    ["Dina Titus","NV",1,"D",2013],["Mark Amodei","NV",2,"R",2011],
+    ["Susie Lee","NV",3,"D",2019],["Steven Horsford","NV",4,"D",2019],
+    ["Suzanne Bonamici","OR",1,"D",2012],["Cliff Bentz","OR",2,"R",2021],
+    ["Maxine Dexter","OR",3,"D",2025],["Val Hoyle","OR",4,"D",2023],
+    ["Janelle Bynum","OR",5,"D",2025],["Andrea Salinas","OR",6,"D",2023],
+    ["Blake Moore","UT",1,"R",2021],["Celeste Maloy","UT",2,"R",2023],
+    ["Mike Kennedy","UT",3,"R",2025],["Burgess Owens","UT",4,"R",2021],
+    ["Suzan DelBene","WA",1,"D",2012],["Rick Larsen","WA",2,"D",2001],
+    ["Marie Gluesenkamp Perez","WA",3,"D",2023],["Dan Newhouse","WA",4,"R",2015],
+    ["Michael Baumgartner","WA",5,"R",2025],["Emily Randall","WA",6,"D",2025],
+    ["Pramila Jayapal","WA",7,"D",2017],["Kim Schrier","WA",8,"D",2019],
+    ["Adam Smith","WA",9,"D",1997],["Marilyn Strickland","WA",10,"D",2021]
+  ];
+  var HOUSE_SINCE_LABEL={
+    "Adelita Grijalva":"Representative since Nov 2025 — provisional",
+    "James Gallagher":"Representative since June 2026 — provisional",
+    "Aisha Wahab":"Representative since Sept 2026 — provisional",
+    "Vince Fong":"Representative since June 2024 — thin record",
+    "Celeste Maloy":"Representative since Nov 2023 — thin record",
+    "Gil Cisneros":"Representative since 2025 (also 2019–21) — thin record",
+    "David Valadao":"Representative since 2021 (also 2013–19)",
+    "Darrell Issa":"Representative since 2021 (also 2001–19)",
+    "Steven Horsford":"Representative since 2019 (also 2013–15)",
+    "Dina Titus":"Representative since 2013 (also 2009–11)"
+  };
+  /* Western Republicans who voted yes on final passage of the Respect
+     for Marriage Act (House, Dec 8, 2022). Burgess Owens voted present;
+     Cliff Bentz voted yes in July 2022, then no on final passage.
+     Young Kim was the only sitting western Republican to vote yes on
+     CHIPS (July 28, 2022). Tom McClintock did not vote on the voting-
+     rights bill. No western member crossed party lines on the other
+     dataset votes. */
+  var MARRIAGE_YES_R={"Ken Calvert":1,"Darrell Issa":1,
+    "Jay Obernolte":1,"David Valadao":1,"Blake Moore":1,
+    "Mike Simpson":1,"Dan Newhouse":1};
+  var HOUSE_HIGHLIGHT={
+    "Nancy Pelosi":"Speaker of the House 2019–23, when most dataset votes were cast; leadership earns no extra points under the House formula.",
+    "Pete Aguilar":"Chair of the House Democratic Caucus since 2023; leadership earns no extra points under the House formula.",
+    "Pramila Jayapal":"Chaired the Congressional Progressive Caucus 2019–25; leadership earns no extra points under the House formula.",
+    "Young Kim":"The only sitting western Republican who voted for the CHIPS and Science Act — credited on Dignity and Becoming.",
+    "Sara Jacobs":"Voted present on CHIPS after consulting the House Ethics Committee about a family Qualcomm conflict; scored neutral on Becoming, not as a no.",
+    "Dan Newhouse":"One of ten House Republicans who voted to impeach President Trump in 2021, and a marriage-equality yes in 2022.",
+    "Andy Biggs":"Former House Freedom Caucus chair (2019–22), a leading voice for deeper spending cuts.",
+    "Mark Amodei":"Nevada's only Republican representative — graded on the same votes as his Democratic colleagues, atop the region's weakest state outcomes.",
+    "Cliff Bentz":"Oregon's only Republican representative; voted for marriage equality in July 2022, then against final passage that December."
+  };
+  var HOUSE_PROVISIONAL={
+    "Adelita Grijalva":{record:[7,6,8,7,7],
+      summary:"Provisional grade from prior office: Pima County Supervisor (2021–25) and Tucson school-board member, with affordable-housing, free-preschool, and climate-resilience work. Seated in the House in November 2025, after the dataset's last vote.",
+      notes:["County record centered on affordable housing and community wellness; no House vote in the dataset window.",
+        "Pima County work on climate and water resiliency; no House security vote in the window.",
+        "First Latina chair of the Pima County Board; twenty years on the Tucson school board.",
+        "Launched the county's first free preschool program for low-income families.",
+        "Education record from the school board and county preschool program."]},
+    "James Gallagher":{record:[5,6,4,6,5],
+      summary:"Provisional grade from prior office: California Assembly member (2014–26) and Assembly Republican leader (2022–25), focused on small business, farms, and Camp Fire housing relief. Seated in the House in June 2026, after the dataset window.",
+      notes:["Authored housing-relief measures for Camp Fire victims; opposed the state's larger health and housing expansions as minority leader.",
+        "Public-safety and wildfire-preparedness emphasis in the Assembly.",
+        "Led Assembly Republicans in opposition to the 2025 redistricting measure; no marriage or voting-rights vote in the window.",
+        "Small-business and agriculture record as minority leader.",
+        "Education and workforce record from twelve years in the Assembly."]},
+    "Aisha Wahab":{record:[8,6,8,7,8],
+      summary:"Provisional grade from prior office: California state senator (2022–26) and Hayward council member, with rent-stabilization, tenant-protection, insulin-cap, and AI-safety laws. Seated in the House in September 2026, after the dataset window.",
+      notes:["Chaired the Senate Housing Committee; expanded rent stabilization in Hayward and tenant protections statewide; cites a $35 insulin cap.",
+        "Authored AI deepfake and digital-identity-theft laws signed in 2024.",
+        "First Afghan American elected to Congress and first Muslim in the California Senate; reproductive-freedom and privacy protections.",
+        "Expanded the state Renter's Tax Credit and first-time homebuyer assistance.",
+        "Three-bill AI safety package signed into California law in 2024."]}
+  };
+  function houseRecord(o){
+    if(HOUSE_PROVISIONAL[o.name])return HOUSE_PROVISIONAL[o.name].record.slice();
+    if(o.sinceYear<=2021){
+      if(o.party==="D"){
+        return o.name==="Sara Jacobs"?[8,8,8,7,5]:[8,8,8,7,8];
+      }
+      var r=[3,4,3,5,4];
+      if(MARRIAGE_YES_R[o.name])r[2]=5;
+      if(o.name==="Burgess Owens"||o.name==="Tom McClintock")r[2]=4;
+      if(o.name==="Young Kim"){r[3]=6;r[4]=7;}
+      return r;
+    }
+    return o.party==="D"?[7,5,5,6,5]:[3,5,5,5,5];
+  }
+  function houseNotes(o){
+    if(HOUSE_PROVISIONAL[o.name])return HOUSE_PROVISIONAL[o.name].notes.slice();
+    var full=o.sinceYear<=2021,d=o.party==="D";
+    var thin="No vote in the dataset — seated in "+o.sinceYear+", after the 2021–22 roll calls. Scored a neutral 5: no credit, no blame. Provisional thin-record grade.";
+    return [
+      full?((d?"Voted for the Inflation Reduction Act (House, Aug 12, 2022) — Medicare drug negotiation, insulin cap, health subsidies. ":"Voted against the Inflation Reduction Act (House, Aug 12, 2022). ")+
+        (d?"Voted against the One Big Beautiful Bill Act (House, July 3, 2025) and its Medicaid/SNAP reductions.":"Voted for the One Big Beautiful Bill Act (House, July 3, 2025), with roughly $911B in Medicaid and $187B in SNAP reductions over a decade (CBO estimates)."))
+        :(d?"Voted against the One Big Beautiful Bill Act (House, July 3, 2025) and its Medicaid/SNAP reductions — the only dataset vote cast.":"Voted for the One Big Beautiful Bill Act (House, July 3, 2025), with roughly $911B in Medicaid and $187B in SNAP reductions over a decade (CBO estimates) — the only dataset vote cast."),
+      full?((d?"Voted for the Bipartisan Safer Communities Act (House, June 24, 2022). ":"Voted against the Bipartisan Safer Communities Act (House, June 24, 2022). ")+
+        (d?"Voted for the bipartisan infrastructure law (House, Nov 5, 2021): roads, water, broadband, disaster resilience.":"Voted against the bipartisan infrastructure law (House, Nov 5, 2021).")):thin,
+      full?((o.name==="Burgess Owens"?"Voted present on final passage of the Respect for Marriage Act (House, Dec 8, 2022), after voting yes that July. ":
+        o.name==="Cliff Bentz"?"Voted for the Respect for Marriage Act in July 2022, then against final passage (House, Dec 8, 2022). ":
+        (d||MARRIAGE_YES_R[o.name])?"Voted for the Respect for Marriage Act on final passage (House, Dec 8, 2022), codifying marriage equality. ":
+        "Voted against the Respect for Marriage Act on final passage (House, Dec 8, 2022). ")+
+        (d?"Voted for the Freedom to Vote: John R. Lewis Act (House, Jan 13, 2022).":
+         o.name==="Tom McClintock"?"Did not vote on the Freedom to Vote: John R. Lewis Act (House, Jan 13, 2022) — scored between support and opposition.":
+         "Voted against the Freedom to Vote: John R. Lewis Act (House, Jan 13, 2022).")):thin,
+      full?((d?"Backed infrastructure and CHIPS jobs investment for constituents. ":
+        (o.name==="Young Kim"?"Voted against infrastructure but for CHIPS jobs investment. ":"Opposed the infrastructure and CHIPS jobs investments. "))+
+        (d?"Opposed the 2025 tax package paired with safety-net reductions.":"Backed the 2025 tax-cut package paired with safety-net reductions."))
+        :(d?"Opposed the 2025 tax package paired with safety-net reductions — the only dataset vote cast.":"Backed the 2025 tax-cut package paired with safety-net reductions — the only dataset vote cast."),
+      full?(o.name==="Sara Jacobs"?"Voted present on the CHIPS and Science Act (House, July 28, 2022) after consulting the House Ethics Committee about a family Qualcomm conflict — scored neutral, not as opposition.":
+        (d||o.name==="Young Kim")?"Voted for the CHIPS and Science Act (House, July 28, 2022) — semiconductor manufacturing and research funding.":
+        "Voted against the CHIPS and Science Act (House, July 28, 2022) research and manufacturing investment."):thin
+    ];
+  }
+  function houseSummary(o){
+    if(HOUSE_PROVISIONAL[o.name])return HOUSE_PROVISIONAL[o.name].summary;
+    var st=o.state,full=o.sinceYear<=2021;
+    if(!full){
+      return "Thin-record provisional grade: seated in "+o.sinceYear+", so the only dataset vote is the 2025 One Big Beautiful Bill Act, which "+o.name.split(" ").slice(-1)[0]+
+        (o.party==="D"?" voted against.":" voted for.")+" Tiers with no vote are scored a neutral 5, and "+st+" outcomes carry the rest of the grade.";
+    }
+    if(o.party==="D"){
+      return "Voted for the IRA, Safer Communities, marriage equality, voting rights, and infrastructure"+
+        (o.name==="Sara Jacobs"?", voted present on CHIPS to avoid a family conflict of interest":" and CHIPS")+
+        ", and against the 2025 Medicaid/SNAP cuts. The record is strong; "+st+" constituent outcomes decide how high the grade climbs.";
+    }
+    var cross=[];
+    if(MARRIAGE_YES_R[o.name])cross.push("marriage equality");
+    if(o.name==="Young Kim")cross.push("CHIPS");
+    return "Voted against the IRA, Safer Communities, "+(o.name==="Tom McClintock"?"":"voting rights, ")+"and infrastructure, and for the 2025 Medicaid/SNAP cuts"+
+      (cross.length?", but broke with the party for "+cross.join(" and "):"")+
+      ". "+st+" constituent outcomes decide how much of the grade the record leaves standing.";
+  }
+  HOUSE_RAW.forEach(function(h){
+    var st=STATES.filter(function(x){return x.code===h[1];})[0];
+    var o={name:h[0],office:"U.S. Representative",party:h[3],state:st.name,
+      district:h[1]+"-"+h[2],districtNum:h[2],sinceYear:h[4],
+      since:HOUSE_SINCE_LABEL[h[0]]||("Representative since "+h[4]+(h[4]>=2023?" — thin record":"")),
+      highlight:HOUSE_HIGHLIGHT[h[0]]||""};
+    o.record=houseRecord(o);
+    o.summary=houseSummary(o);
+    o.notes=houseNotes(o);
+    OFFICIALS.push(o);
+  });
+
+  function senatorNotes(o){
+    var v=o.votes, d=(o.party==="D");
+    return [
+      (v.ira?"Voted for the Inflation Reduction Act (2022) — Medicare drug negotiation, insulin cap, health subsidies. ":"Voted against the Inflation Reduction Act (2022). ")+
+      (v.obbba?"Voted for the One Big Beautiful Bill Act (2025), with roughly $911B in Medicaid and $187B in SNAP reductions over a decade (CBO estimates).":"Voted against the One Big Beautiful Bill Act (2025) and its Medicaid/SNAP reductions."),
+      (v.safer?"Voted for the Bipartisan Safer Communities Act (2022) — background checks, red-flag support, school mental-health funding. ":"Voted against the Bipartisan Safer Communities Act (2022). ")+
+      (v.infra?"Voted for the bipartisan infrastructure law (2021): roads, water, broadband, disaster resilience.":"Voted against the bipartisan infrastructure law (2021)."),
+      (v.marriage?"Voted for the Respect for Marriage Act (2022), codifying marriage equality. ":"Voted against the Respect for Marriage Act (2022). ")+
+      (d?"Supported the Freedom to Vote / John R. Lewis voting-rights package (2022).":"Opposed the Freedom to Vote / John R. Lewis voting-rights package (2022)."),
+      (v.infra||v.chips?"Backed infrastructure/CHIPS jobs investment for constituents. ":"Opposed the infrastructure and CHIPS jobs investments. ")+
+      (v.obbba?"Backed the 2025 tax-cut package paired with safety-net reductions.":"Opposed the 2025 tax package; supported wage and worker protections in the window."),
+      (v.chips===null?"Founded the Conservative Climate Caucus; no CHIPS vote in this dataset (House tenure).":
+        v.chips?"Voted for the CHIPS and Science Act (2022) — semiconductor manufacturing and research funding.":
+        "Voted against the CHIPS and Science Act (2022) research and manufacturing investment.")
+    ];
+  }
+
+  function gradeFor(s){
+    if(s>=93)return "A"; if(s>=90)return "A−"; if(s>=87)return "B+"; if(s>=83)return "B";
+    if(s>=80)return "B−"; if(s>=77)return "C+"; if(s>=73)return "C"; if(s>=70)return "C−";
+    if(s>=67)return "D+"; if(s>=63)return "D"; if(s>=60)return "D−"; return "F";
+  }
+  function archetype(rec,out){
+    var hiR=rec>=30,hiO=out>=30;
+    if(hiR&&hiO)return "The Builder";
+    if(hiR&&!hiO)return "The Speechmaker";
+    if(!hiR&&hiO)return "The Passenger";
+    return "The Blocker";
+  }
+  function scoreOf(record,outcomes){
+    var tiers=record.map(function(r,i){return r1(r+outcomes[i]);});
+    var raw=r1(tiers.reduce(function(a,b){return a+b;},0));
+    var rec=r1(record.reduce(function(a,b){return a+b;},0));
+    var out=r1(outcomes.reduce(function(a,b){return a+b;},0));
+    var cap=100,gate=null;
+    if(tiers[0]<5||tiers[1]<5){cap=49;gate="hard";}
+    else if((tiers[0]+tiers[1])/2<8){cap=59;gate="soft";}
+    var score=Math.round(Math.min(raw,cap));
+    return {tiers:tiers,raw:raw,score:score,cap:cap,gate:gate,rec:rec,out:out,
+            grade:gradeFor(score),arch:archetype(rec,out)};
+  }
+  OFFICIALS.forEach(function(o){
+    o.outcomes=outcomesFor(stateByName(o.state));
+    o.result=scoreOf(o.record,o.outcomes);
+    o.notes=o.notes||senatorNotes(o);
+  });
+  var RANKED=OFFICIALS.slice().sort(function(a,b){return b.result.score-a.result.score||a.name.localeCompare(b.name);});
+  RANKED.forEach(function(o,i){o.rank=i+1;});
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  /* stats */
+  var avg=Math.round(RANKED.reduce(function(a,o){return a+o.result.score;},0)/RANKED.length);
+  var govs=RANKED.filter(function(o){return o.office==="Governor";});
+  var sens=RANKED.filter(function(o){return o.office==="U.S. Senator";});
+  var house=RANKED.filter(function(o){return o.office==="U.S. Representative";});
+  function avgOf(list){return Math.round(list.reduce(function(a,o){return a+o.result.score;},0)/list.length);}
+  $("rank-stats").innerHTML=
+    '<div class="stat"><div class="v">'+RANKED[0].result.score+' · '+esc(RANKED[0].result.grade)+'</div><div class="k">Highest — '+esc(RANKED[0].name)+' ('+esc(stateByName(RANKED[0].state).code)+')</div></div>'+
+    '<div class="stat"><div class="v">'+avg+'</div><div class="k">Average of '+RANKED.length+' officials</div></div>'+
+    '<div class="stat"><div class="v">'+avgOf(govs)+' / '+avgOf(sens)+' / '+avgOf(house)+'</div><div class="k">Average: governors / senators / House</div></div>'+
+    '<div class="stat"><div class="v">'+RANKED[RANKED.length-1].result.score+' · '+esc(RANKED[RANKED.length-1].result.grade)+'</div><div class="k">Lowest — '+esc(RANKED[RANKED.length-1].name)+' ('+esc(stateByName(RANKED[RANKED.length-1].state).code)+')</div></div>';
+
+  /* rankings */
+  var filterState="All",filterOffice="All",showAll=false;
+  var PAGE_SIZE=30;
+  var chipsEl=$("state-chips");
+  ["All"].concat(STATES.map(function(s){return s.name;})).forEach(function(name){
+    var b=document.createElement("button");
+    b.className="fchip";
+    b.textContent=name==="All"?"All 7 states":name+" ("+stateByName(name).code+")";
+    b.setAttribute("aria-pressed",name==="All"?"true":"false");
+    b.setAttribute("data-state",name);
+    b.addEventListener("click",function(){
+      filterState=name;
+      chipsEl.querySelectorAll("[data-state]").forEach(function(x){
+        x.setAttribute("aria-pressed",x.getAttribute("data-state")===name?"true":"false");});
+      showAll=false;renderRankings();
+    });
+    chipsEl.appendChild(b);
+  });
+  document.querySelectorAll("[data-office]").forEach(function(b){
+    b.addEventListener("click",function(){
+      filterOffice=b.getAttribute("data-office");
+      document.querySelectorAll("[data-office]").forEach(function(x){
+        x.setAttribute("aria-pressed",x===b?"true":"false");});
+      showAll=false;renderRankings();
+    });
+  });
+  $("rank-search").addEventListener("input",function(){showAll=false;renderRankings();});
+  $("rank-sort").addEventListener("change",function(){showAll=false;renderRankings();});
+
+  function renderRankings(){
+    var q=$("rank-search").value.trim().toLowerCase(),sort=$("rank-sort").value;
+    var list=RANKED.filter(function(o){
+      if(filterState!=="All"&&o.state!==filterState)return false;
+      if(filterOffice!=="All"&&o.office!==filterOffice)return false;
+      if(q&&(o.name+" "+o.office+" "+o.state+" "+(o.district||"")+" district "+(o.districtNum||"")).toLowerCase().indexOf(q)<0)return false;
+      return true;
+    });
+    if(sort==="name")list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
+    if(sort==="state")list=list.slice().sort(function(a,b){
+      return a.state.localeCompare(b.state)||b.result.score-a.result.score;});
+    var shown=showAll?list:list.slice(0,PAGE_SIZE);
+    $("rank-count").innerHTML="<b>"+list.length+"</b> of "+RANKED.length+" graded officials match"+
+      (filterState!=="All"?" in <b>"+esc(filterState)+"</b>":" across seven states")+
+      (shown.length<list.length?" — showing the first <b>"+shown.length+"</b>.":".");
+    if(!list.length){$("rank-list").innerHTML='<div class="empty">No officials match — clear the search or pick another state.</div>';$("rank-more").innerHTML="";return;}
+    $("rank-list").innerHTML=shown.map(function(o){
+      var s=stateByName(o.state),r=o.result;
+      var mini=TIERS.map(function(t,i){
+        return '<div class="mini-bar"><div class="mini-track"><div class="mini-fill" style="width:'+
+          (r.tiers[i]/20*100)+'%;background:'+t.hex+'"></div></div>'+t.n+" · "+r.tiers[i]+'</div>';
+      }).join("");
+      var rows=TIERS.map(function(t,i){
+        return '<div class="tier-row"><h4><span class="dot" style="background:'+t.hex+'"></span>'+t.n+" · "+esc(t.name)+'</h4>'+
+          '<p class="ev"><b>Record:</b> '+esc(o.notes[i])+'<br><b>Outcomes:</b> '+esc(outcomeNote(s,i))+'</p>'+
+          '<div class="tier-score"><span class="tot">'+r.tiers[i]+' / 20</span><br>record '+o.record[i]+'/10<br>outcomes '+o.outcomes[i]+'/10</div></div>';
+      }).join("");
+      return '<article class="rank-card'+(o.rank<=3?" top":"")+'">'+
+        '<div class="rank-main"><div class="rank-num">'+o.rank+'</div>'+
+        '<div><h3>'+esc(o.name)+'</h3><div class="meta">'+esc(o.office)+" ("+o.party+") · "+esc(o.state)+(o.district?" · District "+o.districtNum+" ("+o.district+")":"")+" · "+esc(o.since)+'</div>'+
+        '<p class="summary">'+esc(o.summary)+'</p></div>'+
+        '<div class="score-box"><div class="num">'+r.score+'</div><div class="let">'+esc(r.grade)+'</div>'+
+        '<div class="sub">'+esc(r.arch)+'</div></div></div>'+
+        '<div class="mini-bars">'+mini+'</div>'+
+        '<div class="meta">Record '+r.rec+'/50 · Outcomes '+r.out+'/50'+
+        (o.highlight?' · '+esc(o.highlight):'')+'</div>'+
+        '<details class="dossier"><summary>Open the dossier — evidence by tier</summary>'+
+        '<div class="tier-rows">'+rows+'</div>'+
+        '<div class="card-actions"><button class="small-btn" data-regrade="'+esc(o.name)+'">Re-grade '+esc(o.name.split(" ").slice(-1)[0])+' yourself →</button></div>'+
+        '</details></article>';
+    }).join("");
+    $("rank-list").querySelectorAll("[data-regrade]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var o=OFFICIALS.filter(function(x){return x.name===b.getAttribute("data-regrade");})[0];
+        if(o)loadGrader(o);
+      });
+    });
+    $("rank-more").innerHTML=list.length>PAGE_SIZE?
+      '<button class="small-btn" id="toggle-all">'+(showAll?"Show first "+PAGE_SIZE+" only":"Show all "+list.length+" matching officials")+'</button>':"";
+    var tb=$("toggle-all");
+    if(tb)tb.addEventListener("click",function(){showAll=!showAll;renderRankings();
+      if(!showAll)$("rankings").scrollIntoView({behavior:"smooth"});});
+  }
+
+  /* state data cards */
+  $("state-grid").innerHTML=STATES.map(function(s){
+    var out=outcomesFor(s),tot=r1(out.reduce(function(a,b){return a+b;},0));
+    function ind(label,val){return '<div class="ind"><span>'+label+'</span><b>'+val+'</b></div>';}
+    return '<div class="state-card"><div class="abbr">'+s.code+'</div><h3>'+esc(s.name)+'</h3>'+
+      ind("Homeless per 10,000 (2024)",s.homeless)+
+      ind("Uninsured (2024)",s.unins+"%")+
+      ind("Violent crime /100k (2024)",s.violent)+
+      ind("2024 turnout (eligible)",s.turnout+"%")+
+      ind("Poverty (ACS 2020–24)",s.poverty+"%")+
+      ind("Median household income","$"+s.income.toLocaleString())+
+      ind("Unemployment",s.unemp+"%")+
+      ind("Bachelor's degree or higher",s.bach+"%")+
+      ind("Households with broadband",s.bb+"%")+
+      ind("Minimum wage (2025)","$"+s.wage.toFixed(2))+
+      ind("OCTAVIA outcomes total",tot+" / 50")+
+      '</div>';
+  }).join("");
+
+  /* sources */
+  var SOURCES=[
+    ["HUD point-in-time homelessness by state, Jan 2024","https://www.shelterscope.com/analysis/homelessness-by-state"],
+    ["Homelessness rates for Nevada, Idaho, Utah, Arizona (HUD 2024)","https://www.nevadapoliticaljournal.com/stories/nevadas-homelessness-rate-outpacing-national-average"],
+    ["Uninsured rate by state, Census ACS 2024","https://healthvetted.com/research/us-uninsured-rate-by-state"],
+    ["Violent crime rate by state, FBI 2024","https://ask.how/crime-rate/us-states/violent-crime"],
+    ["2024 voter turnout by state (eligible voters)","https://electoralvotemap.com/turnout-history/"],
+    ["Poverty, income, unemployment, education by state (ACS 2020–24)","https://statedemographics.com/rankings/states-by-poverty-rate/"],
+    ["Households with broadband by state (ACS 2020–24)","https://www.uscivicdata.com/rankings/broadband/states"],
+    ["State minimum wages, 2025","https://en.wikipedia.org/wiki/List_of_US_states_by_minimum_wage"],
+    ["Senate roll call: Inflation Reduction Act, Aug 7 2022 (50–50)","https://capitollens.org/votes/117-s853/"],
+    ["Senate passage: One Big Beautiful Bill Act, July 1 2025 (51–50)","https://www.dailypress.senate.gov/tuesday-july-1-2025/"],
+    ["Senate roll call: Bipartisan Safer Communities Act, June 23 2022 (65–33)","https://capitollens.org/votes/117-s770/"],
+    ["Senate roll call: Respect for Marriage Act, Nov 29 2022 (61–36)","http://www.senate.gov/legislative/LIS/roll_call_lists/roll_call_vote_cfm.cfm?congress=117&session=2&vote=00362"],
+    ["House roll call: Respect for Marriage Act — Curtis yes, July 19 2022","https://clerk.house.gov/Votes/2022373"],
+    ["Senate roll call: CHIPS and Science Act, July 27 2022 (64–33)","https://capitollens.org/votes/117-s799/"],
+    ["Infrastructure Investment and Jobs Act votes, 2021 (Senate 69–30)","https://ballotpedia.org/Infrastructure_Investment_and_Jobs_Act_of_2021"],
+    ["Governor Ferguson, 2025 legislative session statement","https://governor.wa.gov/news/2025/statement-governor-bob-ferguson-2025-legislative-session"],
+    ["Governor Kotek accomplishments (Oregon)","https://www.oregon.gov/gov/Pages/Accomplishments.aspx"],
+    ["Governor Newsom record summary","https://ideology-atlas.com/p/gavin-newsom/"],
+    ["Governor Little signs Medicaid Reform and Cost Containment Act, 2025","https://gov.idaho.gov/pressrelease/gov-little-signs-the-medicaid-reform-and-cost-containment-act/"],
+    ["Governor Lombardo record and veto history","https://statedrecord.com/candidates/joseph-lombardo"],
+    ["Governor Cox record summary (Utah)","https://parkerintel.com/governors/governor/cox-ut"],
+    ["Governor Hobbs record summary (Arizona)","https://parkerintel.com/governors/governor/hobbs-az"],
+    ["House roster: Clerk of the House official list, 119th Congress, Dec 3, 2026 (incl. CA-34 vacancy)","https://clerk.house.gov/member_info/olm-119.pdf"],
+    ["House roll call: One Big Beautiful Bill Act, July 3, 2025 (218–214)","https://www.congress.gov/votes/house/119-1/190"],
+    ["House vote: Inflation Reduction Act, Aug 12, 2022 (220–207)","https://en.wikipedia.org/wiki/Inflation_Reduction_Act"],
+    ["House vote: Bipartisan Safer Communities Act, June 24, 2022 (234–193)","https://ballotpedia.org/Bipartisan_Safer_Communities_Act_of_2022"],
+    ["House final vote: Respect for Marriage Act, Dec 8, 2022 (258–169); July vote for comparison","https://www.wcia.com/hill-politics/here-are-the-39-house-republicans-who-backed-the-same-sex-marriage-bill/amp/"],
+    ["House vote: CHIPS and Science Act, July 28, 2022 (243–187)","https://capitollens.org/votes/117-h851/"],
+    ["House vote: Infrastructure Investment and Jobs Act, Nov 5, 2021 (228–206)","https://ballotpedia.org/Infrastructure_Investment_and_Jobs_Act_of_2021"],
+    ["House vote: Freedom to Vote: John R. Lewis Act, Jan 13, 2022 (220–203)","https://justfacts.votesmart.org/bill/votes/84108?s=name"],
+    ["Adelita Grijalva seated Nov 2025; Pima County record","https://stanton.house.gov/media/press-releases/video-stanton-introduces-congresswoman-adelita-grijalva-on-house-floor"],
+    ["James Gallagher wins CA-01 special election, June 2, 2026","https://www.sos.ca.gov/administration/news-releases-and-advisories/2026-news-releases-and-advisories/california-secretary-state-shirley-n-weber-phd-announces-certification-congressional-district-1-special-primary-election-results"],
+    ["Aisha Wahab wins CA-14 special election, Aug 18, 2026","https://www.sos.ca.gov/elections/prior-elections/special-elections/2026-cd14/official-canvass"]
+  ];
+  $("sources-list").innerHTML=SOURCES.map(function(s){
+    return '<li>'+esc(s[0])+'<br><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[1])+'</a></li>';
+  }).join("");
+
+  /* export CSV */
+  function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+  function download(filename,text,type){
+    var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+    document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+  $("export-csv").addEventListener("click",function(){
+    var head=["rank","name","office","party","state","district","score","grade","type","record_total","outcomes_total",
+      "tier1_survival","tier2_security","tier3_belonging","tier4_dignity","tier5_becoming","summary"];
+    var rows=RANKED.map(function(o){
+      return [o.rank,o.name,o.office,o.party,o.state,o.district||"",o.result.score,o.result.grade,o.result.arch,
+        o.result.rec,o.result.out].concat(o.result.tiers).concat([o.summary]).map(csvCell).join(",");
+    });
+    download("octavia-grades.csv",head.join(",")+"\n"+rows.join("\n"),"text/csv;charset=utf-8");
+  });
+
+  /* grader */
+  var sliders=[];
+  TIERS.forEach(function(t,i){
+    var div=document.createElement("div");
+    div.className="tier-input";
+    div.innerHTML='<div class="tier-input-head"><h4><span class="dot" style="background:'+t.hex+'"></span>'+
+      t.n+" · "+esc(t.name)+'</h4><span class="tier-total" id="tt-'+i+'">–</span></div>'+
+      '<div class="slider-row"><label for="rec-'+i+'">Record — votes &amp; actions</label>'+
+      '<input type="range" id="rec-'+i+'" min="0" max="10" step="0.5" value="5" aria-label="'+esc(t.name)+' record score">'+
+      '<output id="rec-o-'+i+'">5</output></div>'+
+      '<div class="slider-row"><label for="out-'+i+'">Outcomes — delivered</label>'+
+      '<input type="range" id="out-'+i+'" min="0" max="10" step="0.5" value="5" aria-label="'+esc(t.name)+' outcomes score">'+
+      '<output id="out-o-'+i+'">5</output></div>';
+    $("tier-inputs").appendChild(div);
+    sliders.push({record:div.querySelector("#rec-"+i),outcomes:div.querySelector("#out-"+i)});
+  });
+  TIERS.forEach(function(t,i){
+    var row=document.createElement("div");
+    row.className="bar-row";
+    row.innerHTML='<span>'+t.n+" · "+esc(t.name.split(" ")[0])+'</span>'+
+      '<span class="bar-track"><span class="bar-fill" id="bar-'+i+'" style="display:block;width:50%;background:'+t.hex+'"></span></span>'+
+      '<span class="mono" id="bar-v-'+i+'">–</span>';
+    $("r-bars").appendChild(row);
+  });
+  function graderValues(){
+    return {record:sliders.map(function(s){return +s.record.value;}),
+            outcomes:sliders.map(function(s){return +s.outcomes.value;})};
+  }
+  function renderGrader(){
+    var v=graderValues(),c=scoreOf(v.record,v.outcomes);
+    sliders.forEach(function(s,i){
+      $("rec-o-"+i).textContent=s.record.value;
+      $("out-o-"+i).textContent=s.outcomes.value;
+      $("tt-"+i).innerHTML=c.tiers[i]+' <small>/ 20</small>';
+      $("bar-"+i).style.width=(c.tiers[i]/20*100)+"%";
+      $("bar-v-"+i).textContent=c.tiers[i]+"/20";
+    });
+    $("r-score").textContent=c.score;
+    $("r-grade").textContent=c.grade;
+    $("r-name").textContent=$("f-name").value.trim()||"Unnamed official";
+    $("r-meta").textContent=$("f-level").value+" · "+$("f-state").value;
+    var weakest=c.tiers.indexOf(Math.min.apply(null,c.tiers));
+    var strongest=c.tiers.indexOf(Math.max.apply(null,c.tiers));
+    var html="<b>"+esc(c.arch)+".</b> Strongest tier: <b>"+esc(TIERS[strongest].name)+"</b> ("+c.tiers[strongest]+
+      "/20). Weakest: <b>"+esc(TIERS[weakest].name)+"</b> ("+c.tiers[weakest]+"/20).<br>Record "+c.rec+
+      "/50 · Outcomes "+c.out+"/50.";
+    if(c.gate&&c.raw>c.cap)html+="<br><br><b>Foundation gate applied.</b> Raw "+c.raw+" capped at "+c.cap+
+      " — higher tiers cannot compensate for unmet basic needs.";
+    $("r-diagnosis").innerHTML=html;
+    return c;
+  }
+  sliders.forEach(function(s){
+    s.record.addEventListener("input",renderGrader);
+    s.outcomes.addEventListener("input",renderGrader);
+  });
+  ["f-name","f-level","f-state"].forEach(function(id){
+    $(id).addEventListener("input",renderGrader);
+    $(id).addEventListener("change",renderGrader);
+  });
+  function loadGrader(o){
+    $("f-name").value=o.name;
+    $("f-level").value=o.office==="Governor"?"State":"Federal";
+    $("f-state").value=o.state;
+    sliders.forEach(function(s,i){s.record.value=o.record[i];s.outcomes.value=o.outcomes[i];});
+    renderGrader();
+    $("status-msg").textContent="Loaded OCTAVIA's grade for "+o.name+" ("+o.result.score+", "+o.result.grade+
+      "). Move the sliders to challenge it.";
+    $("grader").scrollIntoView({behavior:"smooth"});
+  }
+  $("reset-btn").addEventListener("click",function(){
+    sliders.forEach(function(s){s.record.value=5;s.outcomes.value=5;});
+    renderGrader();
+    $("status-msg").textContent="Sliders reset to the midpoint.";
+  });
+  function reportText(){
+    var v=graderValues(),c=scoreOf(v.record,v.outcomes),lines=[];
+    lines.push("OCTAVIA GRADE — "+($("f-name").value.trim()||"Unnamed official"));
+    lines.push($("f-level").value+" · "+$("f-state").value);
+    lines.push("Score: "+c.score+"/100 ("+c.grade+") — "+c.arch);
+    lines.push("Record "+c.rec+"/50 · Outcomes "+c.out+"/50"+
+      (c.gate&&c.raw>c.cap?" · Foundation gate: raw "+c.raw+" capped at "+c.cap:""));
+    lines.push("");
+    TIERS.forEach(function(t,i){
+      lines.push(t.n+" "+t.name+": "+c.tiers[i]+"/20 (record "+v.record[i]+"/10, outcomes "+v.outcomes[i]+"/10)");
+    });
+    lines.push("","Graded with OCTAVIA — Maslow-founded constituent-needs model. Survival first, becoming last.");
+    return lines.join("\n");
+  }
+  $("copy-btn").addEventListener("click",function(){
+    var text=reportText();
+    function done(ok){$("status-msg").textContent=ok?"Report copied.":"Copy failed — use Download report.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+    }else{
+      var ta=document.createElement("textarea");ta.value=text;
+      ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done(true);}catch(e){done(false);}
+      document.body.removeChild(ta);
+    }
+  });
+  $("download-btn").addEventListener("click",function(){
+    var name=($("f-name").value.trim()||"official").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+    download("octavia-"+name+".md",reportText(),"text/markdown;charset=utf-8");
+    $("status-msg").textContent="Report downloaded.";
+  });
+
+  /* pyramid -> tiers */
+  document.querySelectorAll(".pyr g").forEach(function(g){
+    function go(){
+      var el=$("tier-"+g.getAttribute("data-tier"));if(!el)return;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+      el.classList.add("flash");
+      setTimeout(function(){el.classList.remove("flash");},1600);
+    }
+    g.addEventListener("click",go);
+    g.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  });
+
+  renderRankings();
+  /* preload grader with the top-ranked official, without scrolling */
+  (function(){
+    var o=RANKED[0];
+    $("f-name").value=o.name;
+    $("f-level").value=o.office==="Governor"?"State":"Federal";
+    $("f-state").value=o.state;
+    sliders.forEach(function(s,i){s.record.value=o.record[i];s.outcomes.value=o.outcomes[i];});
+    renderGrader();
+  })();
+})();
+</script>
+</body>
+</html>
